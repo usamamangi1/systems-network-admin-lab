@@ -20,7 +20,7 @@ jobs:
         run: docker build -f docker/Dockerfile -t lab-web .
       - name: Test container
         run: |
-          docker run -d --name t -p 8080:80 lab-web
+          docker run -d --name lab-test -p 8080:80 lab-web
           sleep 3
           curl -f http://localhost:8080 | grep "CI/CD Lab"
-          docker rm -f t
+          docker rm -f lab-test
